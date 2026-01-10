@@ -1,13 +1,52 @@
+// ===== 要素取得 =====
 const root = document.getElementById('modal-root');
 const openBtn = document.getElementById('open');
 const closeBtn = document.getElementById('close');
+const overlay = root.querySelector('.overlay');
+const modal = root.querySelector('.modal');
 
-// TODO: openModal / closeModal 関数を実装
-// - 開く: is-open 付与、aria-hidden=false、初期フォーカス move（任意）
-// - 閉じる: is-open 削除、aria-hidden=true、トリガーへフォーカスを戻す
+// ===== モーダル制御 =====
+function openModal() {
+  root.classList.add('is-open');
+  root.setAttribute('aria-hidden', 'false');
 
-// TODO: クリック/キーイベント登録
-// - #open クリックで開く
-// - #close クリック、overlay クリック、Esc キーで閉じる
+  // アクセシビリティ：モーダル内へフォーカス
+  closeBtn.focus();
+}
 
-// メモ：今回は preventDefault / stopPropagation は不要（必要ならコメントで理由を述べる）
+function closeModal() {
+  root.classList.remove('is-open');
+  root.setAttribute('aria-hidden', 'true');
+
+  // 開いたボタンにフォーカスを戻す
+  openBtn.focus();
+}
+// preventDefault:
+// 今回は form 送信やリンク遷移がないため不要
+
+// stopPropagation:
+// モーダル内部クリックが背景（overlay）の click に伝播し、
+// 意図せず閉じるのを防ぐために使用
+
+// ===== イベント登録 =====
+
+// 開く
+openBtn.addEventListener('click', openModal);
+
+// 閉じるボタン
+closeBtn.addEventListener('click', closeModal);
+
+// 背景クリック
+overlay.addEventListener('click', closeModal);
+
+// Escキー
+document.addEventListener('keyup', (e) => {
+  if (e.key === 'Escape' && root.classList.contains('is-open')) {
+    closeModal();
+  }
+});
+
+// モーダル内部クリックが背景に伝播しないようにする
+modal.addEventListener('click', (e) => {
+  e.stopPropagation();
+});

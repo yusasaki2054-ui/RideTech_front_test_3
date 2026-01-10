@@ -27,7 +27,7 @@
 }
 
 .toast.hide {
-  /* TODO: 退場アニメ（フェードアウト＋軽い移動）を指定。終了後に JS で remove する */
+  opacity: 0;
 }
 
 .toast button {

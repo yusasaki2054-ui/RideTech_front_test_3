@@ -4,6 +4,21 @@ const input = document.getElementById('todoInput');
 const list = document.getElementById('list');
 
 // TODO: フォーム送信時の処理
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const value = input.value;
+    if (value === "") return;
+    const li = document.createElement("li");
+    const delBtn = document.createElement("button");
+    li.textContent = value;
+    delBtn.textContent = "削除";
+    li.appendChild(delBtn);
+    list.appendChild(li);
+    delBtn.addEventListener("click", () => {
+        li.remove();
+    });
+    input.value = "";
+});
 // 1) 送信を止める（preventDefault）
 // 2) 入力値を取り出し、空文字なら何もしない
 // 3) li と 削除ボタン を createElement で作成

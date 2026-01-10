@@ -10,30 +10,39 @@
   place-items: center;
   pointer-events: none;
 }
+
+/* 背景 */
 .overlay {
   position: absolute;
   inset: 0;
   background: var(--overlay);
-  opacity: 0; /* TODO: フェード用 transition を指定 */
+  opacity: 0;
+  transition: opacity var(--dur) ease; /* フェード */
 }
+
+/* モーダル本体 */
 .modal {
   width: min(90vw, 480px);
   background: #fff;
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   transform: translateY(-12px);
-  opacity: 0; /* TODO: フェード＋スライド用 transition を指定 */
-  position: relative;
+  opacity: 0;
+  transition:
+    opacity var(--dur) ease,
+    transform var(--dur) ease; /* フェード＋スライド */
 }
 
-/* 開く状態の見た目 */
+/* ===== 開いている状態 ===== */
 .modal-root.is-open {
   pointer-events: auto;
 }
+
 .modal-root.is-open .overlay {
-  /* TODO: フェードイン後の opacity を指定 */
+  opacity: 1;
 }
+
 .modal-root.is-open .modal {
-  /* TODO: translate を 0 に、opacity を 1 にする */
+  opacity: 1;
+  transform: translateY(0);
 }
